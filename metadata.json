@@ -1,0 +1,6 @@
+{
+  "name": "Sổ Tay Vui Nhộn — AI Keep",
+  "description": "Website quản lý ghi chú cá nhân phong cách Google Keep tích hợp AI Gemini, đăng nhập Google, nhắc nhở, cộng tác, kéo thả sắp xếp và xuất HTML.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

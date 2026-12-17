@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --app-bg: #f4f7fb;
+    --app-surface: #ffffff;
+    --app-surface-muted: #eef2f8;
+    --app-border: #e2e8f0;
+    --app-text: #0f172a;
+    --app-text-muted: #475569;
+  }
+
+  html.warm {
+    --app-bg: #fcf8ee;
+    --app-surface: #fffdf7;
+    --app-surface-muted: #f5edd9;
+    --app-border: #eadec0;
+    --app-text: #1c1917;
+    --app-text-muted: #57534e;
+  }
+
+  html.dark {
+    --app-bg: #0b1120;
+    --app-surface: #131c31;
+    --app-surface-muted: #1b2742;
+    --app-border: #253352;
+    --app-text: #f1f5f9;
+    --app-text-muted: #94a3b8;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 200ms ease, color 200ms ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes playful-wiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+
+@keyframes playful-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes playful-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-wiggle-hover:hover .icon-animated,
+.group:hover .icon-animated-group {
+  animation: playful-wiggle 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-float-gentle {
+  animation: playful-float 2.8s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: playful-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wiggle-hover:hover .icon-animated,
+  .group:hover .icon-animated-group,
+  .animate-float-gentle,
+  .animate-pop-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
